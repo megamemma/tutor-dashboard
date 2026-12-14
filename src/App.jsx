@@ -1,7 +1,14 @@
 import { useState } from 'react';
+import { Topics } from './components/Topics'
 
 export default function App() {
   const [activePage, setActivePage] = useState('homepage');
+
+  const [students, setStudents] = useState([
+      { id: 1, name: 'Student 1', topic: 'this-that/these-those'},
+      { id: 2, name: 'Student 2', topic: 'pronouns (he-him-his)'},
+      { id: 3, name: 'Student 3', topic: 'Present Perfect (have + V3)'},
+  ]);
 
   if (activePage == 'homepage') {
     return (
@@ -10,6 +17,7 @@ export default function App() {
         <section className="split-side" onClick={()=> setActivePage('completion')}>
           <span>completion (Craft)</span>
         </section>
+        
         <section className="split-side" onClick={()=> setActivePage('topics')}>
           <span>current topics</span>
         </section>
@@ -29,11 +37,11 @@ export default function App() {
 
   if (activePage === 'topics') {
     return (
-      <main className="topics">
-        <button onClick={()=> setActivePage('homepage')}> back to main </button>
-        <h1>current topics</h1>
-      </main>
-    )
+      <Topics 
+        students={students}
+        onBack={() => setActivePage('homepage')}
+      />
+    );
   }
 
 }
