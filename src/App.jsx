@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { Topics } from './components/Topics'
 
+import { CardsIcon, TableIcon } from './components/Icons'
+
 export default function App() {
   const [activePage, setActivePage] = useState('homepage');
 
-  const [students, setStudents] = useState([
-      { id: 1, name: 'Student 1', topic: 'this-that/these-those'},
-      { id: 2, name: 'Student 2', topic: 'pronouns (he-him-his)'},
-      { id: 3, name: 'Student 3', topic: 'Present Perfect (have + V3)'},
-  ]);
+  // const [students, setStudents] = useState([
+  //     { id: 1, name: 'Student 1', topic: 'this-that/these-those'},
+  //     { id: 2, name: 'Student 2', topic: 'pronouns (he-him-his)'},
+  //     { id: 3, name: 'Student 3', topic: 'Present Perfect (have + V3)'},
+  // ]);
 
   if (activePage == 'homepage') {
     return (
@@ -16,11 +18,21 @@ export default function App() {
 
         <section className="split-side" onClick={()=> setActivePage('completion')}>
           <span>completion (Craft)</span>
+          <div className="icons">
+            <CardsIcon 
+            />
+          </div>
         </section>
         
         <section className="split-side" onClick={()=> setActivePage('topics')}>
           <span>current topics</span>
-        </section>
+          <div className="icons">
+            <TableIcon 
+              width="240"
+              height="240"
+            />
+          </div>
+        </section> 
 
       </main>
     );
@@ -38,7 +50,6 @@ export default function App() {
   if (activePage === 'topics') {
     return (
       <Topics 
-        students={students}
         onBack={() => setActivePage('homepage')}
       />
     );
