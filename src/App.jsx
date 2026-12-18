@@ -19,18 +19,14 @@ export default function App() {
         <section className="split-side" onClick={()=> setActivePage('completion')}>
           <span>completion (Craft)</span>
           <div className="icons">
-            <CardsIcon 
-            />
+            <CardsIcon />
           </div>
         </section>
         
         <section className="split-side" onClick={()=> setActivePage('topics')}>
           <span>current topics</span>
           <div className="icons">
-            <TableIcon 
-              width="240"
-              height="240"
-            />
+            <TableIcon />
           </div>
         </section> 
 
@@ -49,10 +45,18 @@ export default function App() {
 
   if (activePage === 'topics') {
     return (
-      <Topics 
-        onBack={() => setActivePage('homepage')}
-      />
+      <main className="topics">
+        <button onClick={()=> setActivePage('homepage')}> back to main </button>
+        <h1>completion (Craft)</h1>
+
+        {/* <Topics 
+          onBack={() => setActivePage('homepage')}
+        /> */}
+        <div className="ice-slab"></div>
+      </main>
+       
     );
+    
   }
 
 }

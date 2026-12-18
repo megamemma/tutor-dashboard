@@ -8,11 +8,19 @@ body {
   background: hsl(214, 100%, 82%);
   color: black;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-
   min-height: 100dvh;
 }
 
-/* MAIN page with split view */
+div.ice-slab {
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+}
+
+/* MAIN page */
 
 main.split-screen {
   display: grid;
@@ -23,22 +31,41 @@ main.split-screen {
 .split-side {
   display: flex;
   align-items: center;
+  justify-content: center;
   padding-top: 1rem;
   flex-direction: column;
-  border: 2px solid red;
   gap: 2.5rem;
 }
 
-/* MAIN PAGE ICONS VIEW: */
-.icons {
-  width: 220px;
-  height: 280px;
+.split-side span {
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(84, 89, 144, 0.6);
+  color: white;
 }
 
-/* COMPLETION view (cards with checkboxes) */
+.split-side:first-of-type {
+  border-right: 1.5px solid;
+  border-image: linear-gradient(
+    to bottom,
+      transparent 0%,
+      transparent 8%,
+        rgba(255, 255, 255, 0.25) 25%,
+        rgba(255, 255, 255, 0.9) 50%,
+        rgba(255, 255, 255, 0.25) 75%,
+      transparent 92%,
+      transparent 100%
+  ) 1;
+}
+
+.icons svg {
+  width: clamp(250px, 30vw, 400px);
+  height: auto;
+}
+
+/* COMPLETION view (L, cards with checkboxes) */
 
 
-/* TOPICS view (table with current topics) */
+/* TOPICS view (R, table with curr topics) */
 
 .topics {
   max-width: 1100px;
